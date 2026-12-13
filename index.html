@@ -1,1 +1,116 @@
-https://chatgpt.com/share/6b1e1c89-5798-83ee-944d-e642440091bd
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AItechsooddo AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#151d35;text-align:center}
+header h1{color:#61d9ff;margin:0}
+header p{color:#aab7d0}
+main{max-width:900px;margin:auto;padding:18px}
+h2{color:#61d9ff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#182440;padding:17px;border-radius:13px;border:1px solid #304362}
+.card h3{margin-top:5px}
+button{background:#087ff5;color:white;border:0;padding:12px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+input,textarea,select{width:100%;padding:13px;margin:8px 0 14px;background:#101a30;color:white;border:1px solid #40516e;border-radius:8px}
+textarea{min-height:100px}
+section{margin:25px 0}
+#preview{max-width:100%;max-height:220px;display:none;margin:10px auto;border-radius:10px}
+.note{color:#aab7d0;font-size:13px;line-height:1.5}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>AItechsooddo AI Studio</h1>
+<p>Your Free AI Creative Studio</p>
+</header>
+<main>
+<section>
+<h2>🚀 6 AI Agents</h2>
+<div class="grid">
+<div class="card"><h3>🎬 Video Generator</h3><p>Text to Video & Image to Video</p></div>
+<div class="card"><h3>🖼️ Image Generator</h3><p>AI Image & Thumbnail Creation</p></div>
+<div class="card"><h3>✍️ Script Writer</h3><p>YouTube Scripts & Stories</p></div>
+<div class="card"><h3>🎙️ Voiceover Agent</h3><p>Narration & Voice Planning</p></div>
+<div class="card"><h3>🎞️ Video Editor</h3><p>Editing & Scene Planning</p></div>
+<div class="card"><h3>📈 YouTube Manager</h3><p>Titles, SEO & Descriptions</p></div>
+</div>
+</section>
+
+<section class="card">
+<h2>🎬 Text to Video</h2>
+<label>Video Prompt</label>
+<textarea id="textPrompt" placeholder="Describe your video scene..."></textarea>
+<label>Video Style</label>
+<select id="style">
+<option>2D Educational Documentary</option>
+<option>Cinematic 8K Documentary</option>
+<option>3D Animation</option>
+<option>Hollywood Horror</option>
+</select>
+<button onclick="prepareText()">Prepare Video Prompt</button>
+<p id="textResult" class="note"></p>
+</section>
+
+<section class="card">
+<h2>🖼️ Image to Video</h2>
+<label>Upload Image</label>
+<input type="file" id="imageFile" accept="image/*" onchange="previewImage()">
+<img id="preview">
+<label>Motion Prompt</label>
+<textarea id="motionPrompt" placeholder="Describe how the image should move..."></textarea>
+<button onclick="prepareImage()">Prepare Image Animation</button>
+<p id="imageResult" class="note"></p>
+</section>
+
+<section class="card">
+<h2>✍️ AI Script Writer</h2>
+<textarea id="scriptPrompt" placeholder="Enter your documentary topic..."></textarea>
+<button onclick="makeScript()">Prepare Script Request</button>
+<p id="scriptResult" class="note"></p>
+</section>
+
+<footer class="note">
+<p>AItechsooddo AI Studio | Version 1.0</p>
+<p>Video generation requires a connected AI video service.</p>
+</footer>
+</main>
+<script>
+function prepareText(){
+let p=document.getElementById('textPrompt').value;
+let s=document.getElementById('style').value;
+if(!p.trim()){alert('Enter a video prompt first');return;}
+document.getElementById('textResult').textContent=
+'Your '+s+' video prompt is ready: '+p+' — Connect an AI video service to generate the actual video.';
+}
+function previewImage(){
+let f=document.getElementById('imageFile').files[0];
+if(!f)return;
+let img=document.getElementById('preview');
+img.src=URL.createObjectURL(f);
+img.style.display='block';
+}
+function prepareImage(){
+let f=document.getElementById('imageFile').files[0];
+let p=document.getElementById('motionPrompt').value;
+if(!f){alert('Upload an image first');return;}
+if(!p.trim()){alert('Enter a motion prompt');return;}
+document.getElementById('imageResult').textContent=
+'Image and motion prompt are ready. Connect an AI video service to animate this image.';
+}
+function makeScript(){
+let p=document.getElementById('scriptPrompt').value;
+if(!p.trim()){alert('Enter a topic first');return;}
+document.getElementById('scriptResult').textContent=
+'Script request prepared for: '+p+'. An AI writing service connection is required to generate the full script.';
+}
+</script>
+</body>
+</html>
